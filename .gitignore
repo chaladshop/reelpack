@@ -6,3 +6,5 @@ dist/
 .venv/
 probe-out/
 *-qa.jpg
+
+.agents/

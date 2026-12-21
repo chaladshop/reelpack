@@ -54,8 +54,11 @@ Running `reelpack qa-strip` generates a timestamped visual verification grid so 
 
 ## Landing Page & Pricing
 
-- Live docs & pricing: **https://chaladshop.github.io/reelpack/**
-- Full pricing breakdown: **[PRICING.md](PRICING.md)**
+- Live docs & single-page checkout: **https://chaladshop.github.io/reelpack/**
+- **Free Self-Hosted CLI + Skill + MCP:** `$0` forever (MIT)
+- **Pro Creator Pack ($19 one-time):** [Buy via Stripe](https://buy.stripe.com/8x29ASfLD89W72qggUcjS00) — 48 packaging presets, 9:16 cover generator, 11-node n8n batch workflow
+- **Pro Cloud API ($19/mo):** [Subscribe via Stripe](https://buy.stripe.com/7sY8wO6b33TG9ayd4IcjS01) — hosted render API & managed API keys
+- Full breakdown: **[PRICING.md](PRICING.md)**
 
 ## Quickstart
 
