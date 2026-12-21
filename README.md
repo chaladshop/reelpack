@@ -100,3 +100,7 @@ python3 -m py_compile reelpack.py
 ## License
 
 [MIT](LICENSE) — free to use, modify, and self-host, including commercially.
+
+## All-Access Chaladshop AI Agent Suite ($39 Bundle)
+
+- **[Get All-Access Bundle ($39 one-time via Stripe)](https://buy.stripe.com/4gM7sK0QJ4XKbiG2q4cjS02)** — includes `reelpack Pro Creator Pack` + [`llm-budget-guard Pro Router Pack`](https://github.com/chaladshop/llm-budget-guard) + all upcoming Chaladshop Pro Packs with lifetime updates.
