@@ -52,6 +52,12 @@ Running `reelpack qa-strip` generates a timestamped visual verification grid so 
 
 ![reelpack timestamped visual QA strip](assets/demo-qa-strip.jpg)
 
+## Glama MCP Directory
+
+`reelpack` is listed on [Glama MCP Servers](https://glama.ai/mcp/servers/chaladshop/reelpack) — browse its tools, inspect quality checks, or test it online via [MCP Inspector](https://glama.ai/mcp/inspector):
+
+[![reelpack MCP server](https://glama.ai/mcp/servers/chaladshop/reelpack/badge)](https://glama.ai/mcp/servers/chaladshop/reelpack)
+
 ## Landing Page & Pricing
 
 - Live docs & single-page checkout: **https://chaladshop.github.io/reelpack/**
