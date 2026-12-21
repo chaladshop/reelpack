@@ -1,0 +1,1 @@
+{"contextFileName":"skills/reelpack/SKILL.md","description":"Short-video packaging CLI + Agent Skill: cover-first opening frames, probe/contact sheets, -16 LUFS loudnorm, and QA frame strips. Runs 100% locally on ffmpeg/ffprobe/Pillow.","mcpServers":{"reelpack":{"args":["reelpack.py","mcp"],"command":"python3"}},"name":"reelpack","version":"0.1.0"}

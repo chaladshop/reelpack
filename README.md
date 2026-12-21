@@ -1,0 +1,93 @@
+# reelpack
+
+**Short-Video Packaging CLI + Agent Skill for AI Agents.**
+
+Package and QA Reels / TikTok / Shorts locally — no uploads, no API keys,
+no per-render credits. One small Python CLI on top of `ffmpeg`/`ffprobe`
+and Pillow, shipped as a clean Agent Skill that installs across agent
+ecosystems from this single repo.
+
+## What it does
+
+| Command | What you get |
+|---|---|
+| `reelpack cover-first in.mp4 cover.jpg out.mp4` | Your designed cover as the opening 0.5s frame (platforms default to frame 0 as the thumbnail), audio shifted in sync and peak-limited |
+| `reelpack probe video.mp4 -o probe-out/` | JSON specs (duration, aspect, fps, codecs), estimated cut pacing, and timestamped contact sheets |
+| `reelpack loudnorm in.mp4 out.mp4` | Two-pass EBU R128 loudness normalization to -16 LUFS / -1 dBTP, video stream untouched |
+| `reelpack qa-strip final.mp4` | One timestamp-labeled frame strip for visual QA before posting |
+| `reelpack mcp` | Stdio MCP server exposing the same four tools to AI agents |
+
+## Install
+
+Requirements: Python 3.9+, `ffmpeg`/`ffprobe` on PATH
+(macOS: `brew install ffmpeg` · Debian/Ubuntu: `sudo apt install ffmpeg`).
+
+```bash
+git clone https://github.com/chaladshop/reelpack.git
+cd reelpack
+pip install .          # installs the `reelpack` command (+ Pillow)
+reelpack --help
+```
+
+No install? It is a single file: `python3 reelpack.py --help`
+(Pillow is only needed for `qa-strip`).
+
+### As an Agent Skill
+
+```bash
+npx skills add chaladshop/reelpack
+# or, with Hermes:
+hermes skills install skills-sh/chaladshop/reelpack/reelpack
+```
+
+The canonical skill lives at [`skills/reelpack/SKILL.md`](skills/reelpack/SKILL.md).
+This repo also ships manifests for Claude Code (`.claude-plugin/`),
+Cursor (`.cursor-plugin/`), Grok Build (`.grok-plugin/`), Gemini CLI
+(`gemini-extension.json`), and a local stdio MCP descriptor (`mcp.json`) —
+one repo, zero duplicate code.
+
+## Visual QA Output Example
+
+Running `reelpack qa-strip` generates a timestamped visual verification grid so AI agents (or humans) can inspect the 0.5s cover frame, opening hook, pacing, and ending before posting:
+
+![reelpack timestamped visual QA strip](assets/demo-qa-strip.jpg)
+
+## Landing Page & Pricing
+
+- Live docs & pricing: **https://chaladshop.github.io/reelpack/**
+- Full pricing breakdown: **[PRICING.md](PRICING.md)**
+
+## Quickstart
+
+```bash
+# 1. Inspect the source (and any benchmark clip)
+reelpack probe clip.mp4 -o probe-out/
+
+# 2. Put the designed cover up front
+reelpack cover-first clip.mp4 cover.jpg clip_with_cover.mp4 --hold 0.5
+
+# 3. Normalize loudness for the feed
+reelpack loudnorm clip_with_cover.mp4 clip_final.mp4
+
+# 4. Visual QA before posting
+reelpack qa-strip clip_final.mp4 -o clip_final-qa.jpg --frames 12
+```
+
+## Why local-first?
+
+Agents stay wired into pipelines. A packaging step that runs locally, for
+free, with deterministic output and JSON results is one an agent can call
+on every render without a bill, a queue, or an upload. That is the whole
+product — see [PRICING.md](PRICING.md) for the free self-hosted tier and
+the planned Pro Cloud convenience tier.
+
+## Development
+
+```bash
+python3 reelpack.py --help
+python3 -m py_compile reelpack.py
+```
+
+## License
+
+[MIT](LICENSE) — free to use, modify, and self-host, including commercially.

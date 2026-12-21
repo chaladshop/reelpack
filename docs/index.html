@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>reelpack — Short-Video Packaging CLI &amp; Agent Skill for AI Agents</title>
+  <meta name="description" content="Open-source local-first CLI, Agent Skill, and MCP server for packaging Reels, TikTok, and YouTube Shorts: 0.5s cover-first frames, probe contact sheets, -16 LUFS loudnorm, and visual QA strips.">
+  <style>
+    :root { --bg:#0b0e14; --card:#131924; --border:#232d40; --text:#eef2ff; --muted:#9aa7bd; --accent:#4f8cff; --green:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:48px 20px 80px; }
+    .badge { display:inline-block; background:#172554; color:#93c5fd; border:1px solid #1e3a8a; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:600; }
+    h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.12; margin:16px 0 14px; letter-spacing:-0.02em; }
+    .lead { font-size:1.15rem; color:var(--muted); max-width:720px; }
+    .cmd { background:#06080d; border:1px solid var(--border); border-radius:10px; padding:14px 18px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; color:#bfdbfe; overflow-x:auto; margin:24px 0; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 36px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-ghost { border:1px solid var(--border); color:var(--text); background:var(--card); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:28px 0 48px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; font-size:1.05rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.95rem; }
+    .demo img { width:100%; border-radius:12px; border:1px solid var(--border); display:block; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:24px; }
+    .plan { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; }
+    .plan.featured { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .price { font-size:2.1rem; font-weight:800; margin:8px 0 4px; }
+    .sub { color:var(--muted); font-size:0.9rem; margin-bottom:16px; }
+    ul { padding-left:18px; margin:0 0 22px; color:#d5ddf0; font-size:0.95rem; }
+    li { margin-bottom:8px; }
+    .plan .btn { margin-top:auto; text-align:center; }
+    footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    a { color:#93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">MIT Open Source &middot; CLI + Agent Skill + MCP</span>
+    <h1>Short-video packaging built for AI agents.</h1>
+    <p class="lead">
+      Turn raw AI-generated clips into feed-ready Reels, TikToks, and YouTube Shorts with one deterministic command.
+      Cover-first 0.5s opening frames, contact-sheet cut pacing probes, -16 LUFS loudnorm, and visual QA strips —
+      100% local on FFmpeg, zero uploads, zero per-render credits.
+    </p>
+    <div class="cmd">npx skills add chaladshop/reelpack &nbsp;&nbsp;# or: pip install git+https://github.com/chaladshop/reelpack.git</div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/chaladshop/reelpack">Star on GitHub</a>
+      <a class="btn btn-ghost" href="#pricing">View Pricing</a>
+      <a class="btn btn-ghost" href="https://github.com/chaladshop/reelpack/blob/main/skills/reelpack/SKILL.md">Read SKILL.md</a>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>cover-first</h3><p>Prepend your designed thumbnail as frame 0 (0.5s hold) so feeds show the right cover, with synced &amp; peak-limited audio.</p></div>
+      <div class="card"><h3>probe</h3><p>Extract JSON specs, estimated hard-cut timestamps, pacing speed, and 16-frame timestamped contact sheets.</p></div>
+      <div class="card"><h3>loudnorm</h3><p>Two-pass EBU R128 normalization to -16 LUFS / -1 dBTP with untouched video stream copy.</p></div>
+      <div class="card"><h3>qa-strip + mcp</h3><p>Render visual QA strips for multimodal agents and expose all 4 tools directly over stdio MCP.</p></div>
+    </div>
+
+    <section class="demo">
+      <h2>Visual QA before posting</h2>
+      <p class="lead">Every render produces a timestamp-labeled contact strip so your AI agent verifies the 0.5s cover, opening 3-second hook, framing, and ending automatically.</p>
+      <img src="https://raw.githubusercontent.com/chaladshop/reelpack/main/assets/demo-qa-strip.jpg" alt="reelpack visual QA strip output">
+    </section>
+
+    <section id="pricing" style="margin-top:56px;">
+      <h2>Simple, transparent pricing</h2>
+      <p class="lead">Open-core forever. Self-host the full CLI at $0, or pay for templates and hosted cloud rendering when your agents scale.</p>
+      <div class="pricing">
+        <div class="plan">
+          <h3>Free Self-Hosted</h3>
+          <div class="price">$0</div>
+          <div class="sub">MIT License &middot; Forever</div>
+          <ul>
+            <li>Full CLI: cover-first, probe, loudnorm, qa-strip</li>
+            <li>Built-in stdio MCP server</li>
+            <li>Claude Code, Cursor, Hermes, Gemini &amp; OpenClaw skill</li>
+            <li>Commercial use &amp; unlimited local renders</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/chaladshop/reelpack">Install from GitHub</a>
+        </div>
+        <div class="plan featured">
+          <h3>Pro Creator Pack</h3>
+          <div class="price">$19</div>
+          <div class="sub">One-time &middot; Lifetime updates</div>
+          <ul>
+            <li>Everything in Free Self-Hosted</li>
+            <li>48 viral packaging presets &amp; cover templates</li>
+            <li>Ready-to-import n8n &amp; multi-agent batch workflows</li>
+            <li>Priority GitHub issue support</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/chaladshop/reelpack/issues/new?title=Pro+Creator+Pack+Access&body=Interested+in+Pro+Creator+Pack+%28%2419+one-time%29.+Email%3A+">Get Pro Pack</a>
+        </div>
+        <div class="plan">
+          <h3>Pro Cloud API</h3>
+          <div class="price">$19<span style="font-size:1rem;font-weight:500;">/mo</span></div>
+          <div class="sub">Early Access &middot; Managed render workers</div>
+          <ul>
+            <li>Hosted HTTP MCP &amp; REST API (no local FFmpeg)</li>
+            <li>Batch cover + loudnorm + QA in one API call</li>
+            <li>Managed API keys &amp; usage metering for agents</li>
+            <li>Whisper misread QA &amp; auto-caption add-on</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/chaladshop/reelpack/issues/new?title=Pro+Cloud+API+Early+Access&body=Interested+in+Pro+Cloud+API+%28%2419%2Fmo%29.+Use+case%3A+">Join Pro Cloud Waitlist</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>reelpack &middot; MIT License &middot; Built for AI Agents</span>
+      <span><a href="https://github.com/chaladshop/reelpack">GitHub</a> &middot; <a href="https://github.com/chaladshop/reelpack/blob/main/PRICING.md">Pricing</a></span>
+    </footer>
+  </div>
+</body>
+</html>

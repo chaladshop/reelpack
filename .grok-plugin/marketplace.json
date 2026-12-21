@@ -1,0 +1,10 @@
+{
+  "name": "reelpack-marketplace",
+  "plugins": [
+    {
+      "name": "reelpack",
+      "source": "./.grok-plugin/plugin.json",
+      "description": "Local-first short-video packaging CLI, Agent Skill, and MCP server for Reels, TikTok, and YouTube Shorts."
+    }
+  ]
+}

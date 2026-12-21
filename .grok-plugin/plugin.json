@@ -1,0 +1,13 @@
+{
+  "name": "reelpack",
+  "version": "0.1.0",
+  "description": "Short-video packaging CLI + Agent Skill + local stdio MCP server: cover-first opening frames, probe/contact sheets, -16 LUFS loudnorm, and QA frame strips.",
+  "license": "MIT",
+  "skills": ["./skills/reelpack"],
+  "mcpServers": {
+    "reelpack": {
+      "command": "python3",
+      "args": ["reelpack.py", "mcp"]
+    }
+  }
+}

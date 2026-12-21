@@ -1,0 +1,1 @@
+{"description":"Short-video packaging CLI + Agent Skill: cover-first opening frames, probe/contact sheets, -16 LUFS loudnorm, and QA frame strips. Runs 100% locally on ffmpeg/ffprobe/Pillow.","keywords":["video","reels","tiktok","shorts","ffmpeg","loudnorm","cover","qa"],"license":"MIT","name":"reelpack","skills":["./skills/reelpack"],"version":"0.1.0"}
