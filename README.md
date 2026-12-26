@@ -1,5 +1,15 @@
 # reelpack
 
+
+## 30-Second Live Demo
+
+[![reelpack 30s Demo](https://www.chaladshop.store/demos/media/demo-storefront-hero.gif)](https://www.chaladshop.store/demos/media/demo-storefront-hero.mp4)
+
+- **Watch HD MP4 (1280x720):** https://www.chaladshop.store/demos/media/demo-storefront-hero.mp4
+- **Live Endpoint / Catalog:** https://www.chaladshop.store/mcp/reelpack
+- **Optional Pro Pack ($39 Bundle, use `LAUNCH20` for 20% off):** https://buy.stripe.com/4gM7sK0QJ4XKbiG2q4cjS02
+- **US Sales & Technical Concierge (SMS/Call):** `+1 (915) 335-7114` (Text `DEMO` or `LAUNCH20`)
+
 **Short-Video Packaging CLI + Agent Skill for AI Agents.**
 
 Package and QA Reels / TikTok / Shorts locally — no uploads, no API keys,
